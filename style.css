@@ -1,0 +1,118 @@
+/*
+ * Theme: Simple & Clean with a purple accent
+ */
+
+:root {
+    --primary-color: #7C3AED; /* Purple */
+    --light-gray: #f4f7f6;
+    --dark-text: #333;
+    --white-text: #ffffff;
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background: var(--light-gray);
+    color: var(--dark-text);
+    text-align: center;
+}
+
+.container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 2.8em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 2.2em;
+    color: var(--dark-text);
+    margin-bottom: 25px;
+}
+
+section {
+    padding: 30px 0;
+    margin-bottom: 20px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Card Design */
+li {
+    background: var(--card-bg);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px; /* Softer, rounded corners */
+    padding: 25px;
+    box-shadow: var(--card-shadow);
+    flex-basis: calc(33.333% - 25px);
+    box-sizing: border-box;
+    text-align: left;
+    min-width: 280px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hover effect transition */
+}
+
+/* Card Hover Effect */
+li:hover {
+    transform: translateY(-5px); /* Slight lift */
+    box-shadow: var(--card-hover-shadow);
+}
+
+/* Button Design */
+.button {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--white-text);
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.button:hover {
+    background: #6d28d9; /* Slightly darker purple */
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+    color: #9ca3af;
+    margin-top: 30px;
+}
+
+/* Fixed bottom-left button */
+#fixed-bottom-left {
+    position: fixed;
+    bottom: 30px; /* Adjust as needed */
+    left: 30px; /* Adjust as needed */
+    z-index: 1000; /* Ensure it stays on top */
+}
+
+/* Fixed bottom-right button */
+#fixed-bottom-right {
+    position: fixed;
+    bottom: 30px; /* Adjust as needed */
+    right: 30px; /* Adjust as needed */
+    z-index: 1000; /* Ensure it stays on top */
+}

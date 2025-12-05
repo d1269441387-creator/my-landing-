@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>示例论坛</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles specific to the forum page */
+        .forum-post {
+            background: var(--card-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .forum-post:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+        .post-title {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .post-meta {
+            font-size: 0.9em;
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+        .post-content {
+            font-size: 1em;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>示例论坛</h1>
+    </header>
+
+    <main class="container">
+
+        <!-- Sample Post 1 -->
+        <article class="forum-post">
+            <h3 class="post-title">关于我们新产品的第一个想法</h3>
+            <p class="post-meta">由 <strong>用户A</strong> 发布于 2025年12月5日</p>
+            <p class="post-content">我刚刚试用了这个新功能，感觉非常棒！特别是卡片式设计，让信息一目了然。如果能在未来的版本中加入夜间模式，那就更完美了。</p>
+        </article>
+
+        <!-- Sample Post 2 -->
+        <article class="forum-post">
+            <h3 class="post-title">一些关于用户体验的建议</h3>
+            <p class="post-meta">由 <strong>用户B</strong> 发布于 2025年12月4日</p>
+            <p class="post-content">整体设计很清爽，紫色主题很加分。不过，我建议“参与调查”按钮可以做得更显眼一些，或者在页面滚动时能够悬浮在角落。大家觉得呢？</p>
+        </article>
+
+        <!-- Sample Post 3 -->
+        <article class="forum-post">
+            <h3 class="post-title">未来功能畅想</h3>
+            <p class="post-meta">由 <strong>用户C</strong> 发布于 2025年12月3日</p>
+            <p class="post-content">非常期待这个产品的未来发展！希望后续可以支持用户自定义主题颜色，或者提供更多的数据可视化图表。团队加油！</p>
+        </article>
+
+        <section style="margin-top: 40px;">
+            <a href="index.html" class="button">返回主页</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 您的公司/产品名称</p>
+    </footer>
+</body>
+</html>

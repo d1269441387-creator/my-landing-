@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点击记录</title>
+    <!-- 链接我们项目的主样式表，让这个页面和主页看起来风格一致 -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 为这个页面添加一些特定的样式 */
+        .log-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse; /* 让表格边框更美观 */
+            background-color: var(--card-bg);
+            box-shadow: var(--card-shadow);
+            border-radius: 8px;
+            overflow: hidden; /* 确保圆角效果对表格内容生效 */
+        }
+
+        .log-table th, .log-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .log-table thead {
+            background-color: var(--primary-color);
+            color: var(--white-text);
+            font-size: 1.1em;
+        }
+
+        /* 奇偶行不同背景色，增加可读性 */
+        .log-table tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        .container h1 {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 使用 .container 类可以保持页面内容居中并有最大宽度，与主页一致 -->
+    <main class="container">
+        <h1>点击行为记录</h1>
+        <p>这里显示了所有被记录下来的按钮点击事件。</p>
+
+        <!-- 这是我们将要用来展示日志的表格 -->
+        <table class="log-table">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>点击时间</th>
+                    <th>按钮名称</th>
+                </tr>
+            </thead>
+            <!-- 表格的主体部分，我们将用JavaScript动态填充内容 -->
+            <tbody id="log-table-body">
+                <!-- JavaScript会在这里生成每一行记录 -->
+            </tbody>
+        </table>
+
+        <!-- 添加一个返回主页的按钮 -->
+        <section style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="button">返回主页</a>
+        </section>
+    </main>
+
+    <script>
+        // 使用'DOMContentLoaded'事件确保在整个HTML文档被完全加载和解析完毕后才运行脚本
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 步骤 1: 从 localStorage 获取日志数据 ---
+            const storedLogsJSON = localStorage.getItem('buttonClickLogs');
+
+            // --- 步骤 2: 解析日志数据 ---
+            let logs = [];
+            if (storedLogsJSON) {
+                try {
+                    logs = JSON.parse(storedLogsJSON);
+                } catch (e) {
+                    console.error('无法解析localStorage中的日志数据:', e);
+                }
+            }
+
+            // --- 步骤 3: 获取表格的主体元素 ---
+            const tableBody = document.getElementById('log-table-body');
+
+            // --- 步骤 4: 动态创建并插入表格行 ---
+            if (logs.length > 0) {
+                logs.forEach((log, index) => {
+                    const timeEndIndex = log.indexOf(' ') + 9;
+                    const timePart = log.substring(0, timeEndIndex).trim();
+                    const buttonNamePart = log.substring(timeEndIndex).replace('按钮被点击', '').trim();
+
+                    const row = document.createElement('tr');
+
+                    const cellIndex = document.createElement('td');
+                    cellIndex.textContent = index + 1;
+                    row.appendChild(cellIndex);
+
+                    const cellTime = document.createElement('td');
+                    cellTime.textContent = timePart;
+                    row.appendChild(cellTime);
+
+                    const cellButton = document.createElement('td');
+                    cellButton.textContent = buttonNamePart;
+                    row.appendChild(cellButton);
+
+                    tableBody.appendChild(row);
+                });
+            } else {
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+                cell.colSpan = 3;
+                cell.textContent = '目前没有找到任何点击记录。';
+                cell.style.textAlign = 'center';
+                row.appendChild(cell);
+                tableBody.appendChild(row);
+            }
+        });
+    </script>
+
+</body>
+</html>
