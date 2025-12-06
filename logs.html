@@ -3,122 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>点击记录</title>
-    <!-- 链接我们项目的主样式表，让这个页面和主页看起来风格一致 -->
-    <link rel="stylesheet" href="style.css">
+    <title>点击日志记录</title>
+    <!-- 为了让表格看起来更美观，我们在这里添加一些基本的CSS样式 -->
     <style>
-        /* 为这个页面添加一些特定的样式 */
-        .log-table {
-            width: 100%;
-            margin-top: 20px;
-            border-collapse: collapse; /* 让表格边框更美观 */
-            background-color: var(--card-bg);
-            box-shadow: var(--card-shadow);
+        /* CSS 样式从这里开始 */
+        
+        /* 让整个页面的字体更易读 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* 容器样式，让内容居中显示，并设置最大宽度 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
             border-radius: 8px;
-            overflow: hidden; /* 确保圆角效果对表格内容生效 */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        .log-table th, .log-table td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #e2e8f0;
+        /* 标题样式 */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
         }
 
-        .log-table thead {
-            background-color: var(--primary-color);
-            color: var(--white-text);
-            font-size: 1.1em;
+        /* 表格样式 */
+        table {
+            width: 100%; /* 表格宽度占满容器 */
+            border-collapse: collapse; /* 合并单元格边框 */
+            margin-top: 20px; /* 和标题之间留出一些间距 */
         }
 
-        /* 奇偶行不同背景色，增加可读性 */
-        .log-table tbody tr:nth-child(even) {
-            background-color: #f9fafb;
+        /* 表头和单元格的样式 */
+        th, td {
+            padding: 12px 15px; /* 内边距，让文字不紧贴边框 */
+            border: 1px solid #ddd; /* 边框颜色 */
+            text-align: left; /* 文字左对齐 */
         }
 
-        .container h1 {
-            color: var(--primary-color);
+        /* 表头(th)的特殊样式 */
+        thead th {
+            background-color: #4CAF50; /* 表头背景色 */
+            color: white; /* 表头文字颜色 */
+            font-weight: bold; /* 字体加粗 */
         }
+
+        /* 表格行的交替背景色（斑马条纹），提高可读性 */
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* 当鼠标悬停在某一行上时的样式 */
+        tbody tr:hover {
+            background-color: #ddd;
+        }
+
+        /* CSS 样式在这里结束 */
     </style>
 </head>
 <body>
 
-    <!-- 使用 .container 类可以保持页面内容居中并有最大宽度，与主页一致 -->
-    <main class="container">
-        <h1>点击行为记录</h1>
-        <p>这里显示了所有被记录下来的按钮点击事件。</p>
-
+    <div class="container">
+        <h1>点击事件日志</h1>
+        
         <!-- 这是我们将要用来展示日志的表格 -->
-        <table class="log-table">
+        <table>
+            <!-- a. 表格头部 (thead)，定义了表格有哪几列 -->
             <thead>
                 <tr>
-                    <th>序号</th>
-                    <th>点击时间</th>
+                    <!-- 定义三列的标题 -->
+                    <th>编号</th>
                     <th>按钮名称</th>
+                    <th>点击时间</th>
                 </tr>
             </thead>
-            <!-- 表格的主体部分，我们将用JavaScript动态填充内容 -->
+            <!-- b. 表格主体 (tbody)，日志记录将会被动态添加到这里。我们给它一个ID，方便在JavaScript中找到它 -->
             <tbody id="log-table-body">
-                <!-- JavaScript会在这里生成每一行记录 -->
+                <!-- 这里的行(tr)将由下面的JavaScript代码自动生成 -->
             </tbody>
         </table>
+    </div>
 
-        <!-- 添加一个返回主页的按钮 -->
-        <section style="text-align: center; margin-top: 40px;">
-            <a href="index.html" class="button">返回主页</a>
-        </section>
-    </main>
-
+    <!-- JavaScript 代码从这里开始 -->
     <script>
-        // 使用'DOMContentLoaded'事件确保在整个HTML文档被完全加载和解析完毕后才运行脚本
+        // 使用 'DOMContentLoaded' 事件来确保我们的脚本在整个HTML页面加载并解析完毕后才运行。
+        // 这是一个好习惯，可以防止因尝试操作不存在的HTML元素而导致的错误。
         document.addEventListener('DOMContentLoaded', () => {
 
-            // --- 步骤 1: 从 localStorage 获取日志数据 ---
-            const storedLogsJSON = localStorage.getItem('buttonClickLogs');
+            // 1. 从 localStorage 中获取日志数据
+            // ------------------------------------
+            // 我们之前在 app.js 中将日志数据以 'clickLogs' 为键名存储了起来。
+            // localStorage 中的数据总是以字符串形式存储的，所以我们需要先把它取出来。
+            const storedLogsString = localStorage.getItem('clickLogs');
 
-            // --- 步骤 2: 解析日志数据 ---
+            // 2. 解析日志数据
+            // ------------------------------------
+            // 由于我们存入的是一个数组的JSON字符串格式 (e.g., '["log1", "log2"]')，
+            // 我们需要用 JSON.parse() 将它转换回真正的JavaScript数组。
+            // 如果 'clickLogs' 不存在 (比如用户第一次访问)，getItem会返回 null。
+            // 我们用 '|| "[]"' 来确保在这种情况下，我们得到一个空的JSON数组字符串，这样 JSON.parse 就不会出错。
             let logs = [];
-            if (storedLogsJSON) {
-                try {
-                    logs = JSON.parse(storedLogsJSON);
-                } catch (e) {
-                    console.error('无法解析localStorage中的日志数据:', e);
-                }
+            try {
+                 logs = JSON.parse(storedLogsString || '[]');
+                 // 健壮性检查：确保解析出来的是一个数组，防止localStorage中的数据被意外破坏
+                 if (!Array.isArray(logs)) {
+                    logs = [];
+                 }
+            } catch (error) {
+                // 如果解析失败（比如localStorage中的数据不是有效的JSON），我们就在控制台打印一个错误，并使用空数组继续。
+                console.error("解析localStorage中的日志数据失败:", error);
+                logs = [];
             }
 
-            // --- 步骤 3: 获取表格的主体元素 ---
+
+            // 3. 获取要操作的HTML元素
+            // ------------------------------------
+            // 我们需要找到之前在HTML中定义的表格主体(tbody)，以便向其中添加行。
+            // document.getElementById 是通过元素的ID来精确查找元素的最常用方法。
             const tableBody = document.getElementById('log-table-body');
 
-            // --- 步骤 4: 动态创建并插入表格行 ---
-            if (logs.length > 0) {
-                logs.forEach((log, index) => {
-                    const timeEndIndex = log.indexOf(' ') + 9;
-                    const timePart = log.substring(0, timeEndIndex).trim();
-                    const buttonNamePart = log.substring(timeEndIndex).replace('按钮被点击', '').trim();
+            // 4. 检查是否有日志记录并显示
+            // ------------------------------------
+            // 如果日志数组的长度为0，说明没有任何记录。
+            if (logs.length === 0) {
+                // 在这种情况下，我们向表格中插入一行，告诉用户没有记录。
+                // a. 创建一个新的表格行 (<tr>)
+                const row = document.createElement('tr');
+                // b. 创建一个单元格 (<td>)
+                const cell = document.createElement('td');
+                // c. 设置单元格的 colspan="3"，让这个单元格横跨三列
+                cell.setAttribute('colspan', '3');
+                // d. 设置单元格的文本内容
+                cell.textContent = '当前没有找到任何点击记录。';
+                // e. 将单元格添加到行中
+                row.appendChild(cell);
+                // f. 将行添加到表格主体中
+                tableBody.appendChild(row);
+            } else {
+                // 如果有日志记录，我们就遍历这个数组，为每一条记录创建一个表格行。
+                logs.forEach((logEntry, index) => {
+                    // logEntry 的格式是："2025-01-01 13:00:00 去查看 点击"
+                    // a. 解析日志字符串
+                    const parts = logEntry.split(' '); // 使用空格分割字符串
+                    if (parts.length < 3) return; // 如果格式不正确，就跳过这一条
 
+                    const clickTime = parts[0] + ' ' + parts[1]; // 前两部分是日期和时间
+                    const buttonName = parts[2]; // 第三部分是按钮名称
+
+                    // b. 创建一个新的表格行 (<tr>)
                     const row = document.createElement('tr');
 
-                    const cellIndex = document.createElement('td');
-                    cellIndex.textContent = index + 1;
-                    row.appendChild(cellIndex);
+                    // c. 创建三个单元格 (<td>) 并填入内容
+                    
+                    // 第一个单元格：编号 (index是从0开始的，所以我们+1让它从1开始)
+                    const indexCell = document.createElement('td');
+                    indexCell.textContent = index + 1;
+                    
+                    // 第二个单元格：按钮名称
+                    const nameCell = document.createElement('td');
+                    nameCell.textContent = buttonName;
 
-                    const cellTime = document.createElement('td');
-                    cellTime.textContent = timePart;
-                    row.appendChild(cellTime);
+                    // 第三个单元格：点击时间
+                    const timeCell = document.createElement('td');
+                    timeCell.textContent = clickTime;
 
-                    const cellButton = document.createElement('td');
-                    cellButton.textContent = buttonNamePart;
-                    row.appendChild(cellButton);
+                    // d. 将这三个单元格依次添加到行中
+                    row.appendChild(indexCell);
+                    row.appendChild(nameCell);
+                    row.appendChild(timeCell);
 
+                    // e. 最后，将这完整的一行添加到表格的主体中
                     tableBody.appendChild(row);
                 });
-            } else {
-                const row = document.createElement('tr');
-                const cell = document.createElement('td');
-                cell.colSpan = 3;
-                cell.textContent = '目前没有找到任何点击记录。';
-                cell.style.textAlign = 'center';
-                row.appendChild(cell);
-                tableBody.appendChild(row);
             }
         });
     </script>

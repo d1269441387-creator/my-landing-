@@ -3,75 +3,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>示例论坛</title>
-    <link rel="stylesheet" href="style.css">
+    <title>KU备忘录留言板</title>
     <style>
-        /* Additional styles specific to the forum page */
-        .forum-post {
-            background: var(--card-bg);
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
+        /* --- 全局样式 --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        /* --- 页面主容器 --- */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
             padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: var(--card-shadow);
-            text-align: left;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .forum-post:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--card-hover-shadow);
+
+        /* --- 标题栏样式 --- */
+        .header {
+            background-color: #A50034; /* 深红色背景 */
+            color: white; /* 白色文字 */
+            padding: 1rem 0;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        .post-title {
-            font-size: 1.5em;
-            color: var(--primary-color);
+
+        /* --- 卡片样式 (用于表单和文章) --- */
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .card h2 {
             margin-top: 0;
+            color: #A50034;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 10px;
         }
-        .post-meta {
-            font-size: 0.9em;
-            color: #6b7280;
+
+        /* --- 表单元素样式 --- */
+        .form-group {
             margin-bottom: 15px;
         }
-        .post-content {
-            font-size: 1em;
-            line-height: 1.7;
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* 保证padding不会影响宽度 */
+            font-size: 1rem;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical; /* 允许用户垂直调整大小 */
+        }
+
+        /* --- 按钮样式 --- */
+        .button {
+            display: inline-block;
+            background-color: #A50034;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #8c002b; /* 悬停时颜色变深 */
+        }
+        
+        .button.delete-btn {
+            background-color: #6c757d;
+            float: right;
+        }
+        .button.delete-btn:hover {
+            background-color: #5a6268;
+        }
+
+        /* --- 已保存文章样式 --- */
+        .post {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .post:last-child {
+            border-bottom: none; /* 最后一篇文章没有下边框 */
+        }
+        .post h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .post p {
+            margin: 0;
+            white-space: pre-wrap; /* 保持内容中的换行和空格 */
+        }
+        .post-meta {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>示例论坛</h1>
+
+    <header class="header">
+        KU备忘录留言板
     </header>
 
     <main class="container">
+        <!-- 区域2: 写新文章的区域 -->
+        <section id="new-post-form" class="card">
+            <h2>撰写新备忘</h2>
+            <form id="memo-form">
+                <div class="form-group">
+                    <label for="post-title">标题</label>
+                    <input type="text" id="post-title" placeholder="请输入您的备忘标题" required>
+                </div>
+                <div class="form-group">
+                    <label for="post-content">内容</label>
+                    <textarea id="post-content" placeholder="请输入您的备忘内容" required></textarea>
+                </div>
+                <button type="submit" class="button">保存备忘</button>
+            </form>
+        </section>
 
-        <!-- Sample Post 1 -->
-        <article class="forum-post">
-            <h3 class="post-title">关于我们新产品的第一个想法</h3>
-            <p class="post-meta">由 <strong>用户A</strong> 发布于 2025年12月5日</p>
-            <p class="post-content">我刚刚试用了这个新功能，感觉非常棒！特别是卡片式设计，让信息一目了然。如果能在未来的版本中加入夜间模式，那就更完美了。</p>
-        </article>
-
-        <!-- Sample Post 2 -->
-        <article class="forum-post">
-            <h3 class="post-title">一些关于用户体验的建议</h3>
-            <p class="post-meta">由 <strong>用户B</strong> 发布于 2025年12月4日</p>
-            <p class="post-content">整体设计很清爽，紫色主题很加分。不过，我建议“参与调查”按钮可以做得更显眼一些，或者在页面滚动时能够悬浮在角落。大家觉得呢？</p>
-        </article>
-
-        <!-- Sample Post 3 -->
-        <article class="forum-post">
-            <h3 class="post-title">未来功能畅想</h3>
-            <p class="post-meta">由 <strong>用户C</strong> 发布于 2025年12月3日</p>
-            <p class="post-content">非常期待这个产品的未来发展！希望后续可以支持用户自定义主题颜色，或者提供更多的数据可视化图表。团队加油！</p>
-        </article>
-
-        <section style="margin-top: 40px;">
-            <a href="index.html" class="button">返回主页</a>
+        <!-- 区域3: 显示已保存文章的区域 -->
+        <section id="posts-display" class="card">
+            <h2>已保存的备忘</h2>
+            <div id="posts-container">
+                <!-- JavaScript将在这里动态插入文章 -->
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 您的公司/产品名称</p>
+    <!-- 返回主页的按钮 -->
+    <footer style="text-align: center; padding: 20px 0; background-color: #f0f2f5; margin-top: 20px;">
+        <a href="index.html" class="button">返回主页</a>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 定义用于存储的localStorage键
+            const STORAGE_KEY = 'kuMemoPosts';
+
+            // 获取DOM元素
+            const memoForm = document.getElementById('memo-form');
+            const postTitleInput = document.getElementById('post-title');
+            const postContentInput = document.getElementById('post-content');
+            const postsContainer = document.getElementById('posts-container');
+
+            // --- 功能1: 从localStorage加载并显示文章 ---
+            function renderPosts() {
+                // 从localStorage获取数据，如果不存在则返回空数组'[]'
+                const posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                
+                // 清空当前显示的文章列表，防止重复
+                postsContainer.innerHTML = '';
+
+                if (posts.length === 0) {
+                    postsContainer.innerHTML = '<p>还没有任何备忘，快来写第一条吧！</p>';
+                    return;
+                }
+
+                // 遍历所有文章并创建HTML元素来显示它们
+                posts.forEach(post => {
+                    const postElement = document.createElement('div');
+                    postElement.className = 'post';
+                    
+                    const creationDate = new Date(post.id).toLocaleString('zh-CN');
+
+                    postElement.innerHTML = `
+                        <h3>${escapeHTML(post.title)}</h3>
+                        <p>${escapeHTML(post.content)}</p>
+                        <div class="post-meta">
+                            <span>创建于: ${creationDate}</span>
+                            <button class="button delete-btn" data-id="${post.id}">删除</button>
+                        </div>
+                    `;
+                    // 将新创建的文章元素添加到容器的顶部
+                    postsContainer.prepend(postElement);
+                });
+            }
+
+            // --- 功能2: 保存新文章 ---
+            memoForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // 阻止表单的默认提交行为
+
+                const title = postTitleInput.value.trim();
+                const content = postContentInput.value.trim();
+
+                if (!title || !content) {
+                    alert('标题和内容都不能为空！');
+                    return;
+                }
+
+                const posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                
+                const newPost = {
+                    id: Date.now(), // 使用时间戳作为唯一ID
+                    title: title,
+                    content: content
+                };
+
+                posts.push(newPost);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+
+                // 清空输入框
+                postTitleInput.value = '';
+                postContentInput.value = '';
+
+                // 重新渲染文章列表
+                renderPosts();
+            });
+            
+            // --- 功能3: 删除文章 ---
+            postsContainer.addEventListener('click', (e) => {
+                // 事件委托：检查被点击的元素是否是删除按钮
+                if (e.target.classList.contains('delete-btn')) {
+                    const postId = Number(e.target.getAttribute('data-id'));
+                    
+                    if (confirm('您确定要删除这条备忘吗？')) {
+                        let posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                        // 过滤掉ID匹配的文章
+                        posts = posts.filter(post => post.id !== postId);
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+                        
+                        // 重新渲染文章列表
+                        renderPosts();
+                    }
+                }
+            });
+
+            // --- 安全功能: 防止XSS攻击 ---
+            function escapeHTML(str) {
+                const p = document.createElement('p');
+                p.textContent = str;
+                return p.innerHTML;
+            }
+
+            // --- 初始加载 ---
+            // 页面加载完成后立即渲染已有的文章
+            renderPosts();
+        });
+    </script>
+
 </body>
 </html>
